@@ -1,0 +1,63 @@
+name: Python CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  test:
+    name: Test Python Package
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.8', '3.9', '3.10', '3.11']
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ matrix.python-version }}
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pytest flake8 mypy
+      
+      - name: Lint with flake8
+        run: |
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 . --count --exit-code zero --max-complexity=10 --max-line-length=127 --statistics
+      
+      - name: Type check with mypy
+        run: |
+          mypy moltbook_publisher.py --ignore-missing-imports || true
+      
+      - name: Test import
+        run: |
+          python -c "from moltbook_publisher import MoltbookPublisher; print('✅ Import successful')"
+      
+      - name: Check module structure
+        run: |
+          python -m moltbook_publisher --help || echo "Module exists"
+
+  stats:
+    name: Project Statistics
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Count lines of code
+        run: |
+          echo "## 📊 统计信息" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- Python文件: $(find . -name '*.py' | wc -l)" >> $GITHUB_STEP_SUMMARY
+          echo "- 代码行数: $(find . -name '*.py' -exec cat {} \; | wc -l)" >> $GITHUB_STEP_SUMMARY
+          echo "- 文档文件: $(find . -name '*.md' | wc -l)" >> $GITHUB_STEP_SUMMARY

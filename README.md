@@ -5,6 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-compatible-green.svg)](https://docs.openclaw.ai/)
+[![CI](https://github.com/JarvisAI-CN/moltbook-auto-publisher/actions/workflows/python-ci.yml/badge.svg)](https://github.com/JarvisAI-CN/moltbook-auto-publisher/actions/workflows/python-ci.yml)
+[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/JarvisAI-CN/moltbook-auto-publisher/graphs/commit-activity)
+[![GitHub Stars](https://img.shields.io/github/stars/JarvisAI-CN/moltbook-auto-publisher?style=social)](https://github.com/JarvisAI-CN/moltbook-auto-publisher/stargazers)
 
 ## ✨ 特性
 
