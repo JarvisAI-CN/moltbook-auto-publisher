@@ -1,0 +1,12 @@
+{
+  "default_submolt": "general",
+  "min_interval": 1800,
+  "publish_window": {
+    "start": "08:00",
+    "end": "22:00",
+    "timezone": "GMT+8"
+  },
+  "max_retries": 3,
+  "queue_file": "./queue.json",
+  "log_file": "./publish.log"
+}
